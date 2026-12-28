@@ -8,6 +8,8 @@
 | भक्ति | आरती, चालीसा, मंत्र और श्लोक | [pooja](https://pooja.privacy360.online) |
 | Job Autopilot | CV से मिलती-जुलती नौकरियाँ ढूँढना | [jobs](https://jobs.privacy360.online) |
 | VR Games | फ़ोन वाले VR हेडसेट के गेम्स | [vrgames](https://vrgames.privacy360.online) |
+| प्रॉम्प्ट लाइब्रेरी | 260 तैयार AI प्रॉम्प्ट | [prompts](https://prompts.privacy360.online) |
+| स्टिकमैन | कहानी से हिंदी आवाज़ वाला कार्टून वीडियो | [stickman](https://stickman.privacy360.online) |
 | Dressing Sense | हेयरस्टाइल और लुक आज़माना | [dressing](https://dressing.privacy360.online) |
 | FamilyTree | ऑफ़लाइन वंशवृक्ष | [familytree](https://familytree.privacy360.online) |
 | Paisa-Pai | खर्च और कमाई का हिसाब | [paisapai](https://paisapai.privacy360.online) |
