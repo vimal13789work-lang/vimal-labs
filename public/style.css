@@ -31,6 +31,7 @@ details { margin-top: 12px; }
 summary { cursor: pointer; font-weight: 700; padding: 8px 0; width: fit-content; }
 .open { display: inline-flex; align-items: center; min-height: 48px; margin-top: 20px; padding: 3px 24px 0; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
 .open:hover { text-decoration: underline; text-underline-offset: 4px; }
+.off { margin-top: 14px; max-width: 40ch; font-size: 1rem; }
 .note { margin-top: 20px; font-weight: 700; }
 .shot { margin-top: auto; }
 .shot img { display: block; width: 100%; height: auto; }

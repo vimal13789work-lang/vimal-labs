@@ -6,6 +6,9 @@ const el = (tag, props = {}, ...kids) => {
 };
 const list = (items) => el("ul", {}, ...items.map((t) => el("li", { textContent: t })));
 
+const offNote = (p) => p.off && el("p", { className: "off" },
+  el("strong", { textContent: "सर्वर जुड़ने पर चलेंगे: " }), p.off.join(", "));
+
 for (const p of window.PROJECTS) {
   const chip = el("a", { href: "#" + p.id, textContent: p.name });
   const tile = el("section", { id: p.id, className: `tile ${p.size} ${p.shot ? p.kind : "plain"}` });
@@ -22,7 +25,7 @@ for (const p of window.PROJECTS) {
 
   tile.append(el("div", { className: "text" },
     el("h2", { textContent: p.name }), el("p", { className: "line", textContent: p.line }),
-    list(p.features), more, action));
+    list(p.features), more, offNote(p), action));
   if (p.shot) {
     const wide = p.kind === "wide";
     tile.append(el("div", { className: "shot" }, el("img", {

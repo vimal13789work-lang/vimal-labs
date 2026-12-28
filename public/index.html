@@ -14,8 +14,14 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anek-devanagari-devanagari-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="space.css">
 </head>
 <body>
+<div class="switch" role="group" aria-label="देखने का तरीका">
+  <button type="button" data-view="wall">सादा</button>
+  <button type="button" data-view="space">3D</button>
+</div>
+<div id="page">
 <header class="top">
   <div class="intro">
     <p class="brand">Vimal Labs</p>
@@ -30,8 +36,19 @@
 </header>
 <main id="wall"></main>
 <footer><p>Vimal Labs</p><a href="https://github.com/vimal13789work-lang">GitHub</a></footer>
+</div>
+<section id="space" aria-label="3D व्यू" hidden>
+  <canvas id="floor" aria-hidden="true"></canvas>
+  <p class="brand">Vimal Labs</p>
+  <div id="stage"></div>
+  <div id="hud" aria-live="polite"></div>
+  <nav id="dial" aria-label="प्रोजेक्ट चुनें"></nav>
+</section>
+<dialog id="info"></dialog>
+<dialog id="live"></dialog>
 <noscript><p style="padding:20px">प्रोजेक्ट देखने के लिए JavaScript चालू करें।</p></noscript>
 <script src="projects.js"></script>
 <script src="app.js"></script>
+<script src="space.js"></script>
 </body>
 </html>
