@@ -1,0 +1,58 @@
+@font-face { font-family: Anek; src: url(fonts/anek-devanagari-devanagari-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: Anek; src: url(fonts/anek-devanagari-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root { --page: #eef0f7; --text: #181c3a; --pad: clamp(20px, 4vw, 56px); }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--page); color: var(--text); font: 400 1.125rem/1.5 Anek, "Noto Sans Devanagari", sans-serif; overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: var(--pad) var(--pad) 0; overflow: hidden; }
+.brand { font-weight: 700; font-size: 1.25rem; }
+h1 { font-weight: 800; font-size: clamp(2.75rem, 7vw, 6rem); line-height: 1.08; max-width: 13ch; margin: 20px 0 28px; text-wrap: balance; }
+#index { display: flex; flex-wrap: wrap; gap: 8px; max-width: 640px; }
+#index a { background: var(--bg); color: var(--ink); text-decoration: none; font-weight: 600; padding: 9px 16px 7px; border-radius: 99px; min-height: 44px; display: flex; align-items: center; }
+#index a:focus-visible { outline-color: var(--text); }
+.fan { display: flex; justify-content: center; height: 300px; }
+.fan img { width: 190px; height: auto; align-self: flex-start; border-radius: 22px; border: 5px solid #181c3a; }
+.fan img:nth-child(1) { transform: rotate(-8deg) translate(34px, 34px); }
+.fan img:nth-child(2) { transform: rotate(7deg) translate(-30px, 38px); order: 3; }
+.fan img:nth-child(3) { position: relative; z-index: 1; }
+
+#wall { display: grid; }
+.tile { background: var(--bg); color: var(--ink); padding: var(--pad) var(--pad) 0; display: flex; flex-direction: column; gap: 36px; overflow: hidden; }
+.tile.plain { padding-bottom: var(--pad); }
+h2 { font-weight: 800; font-size: clamp(2rem, 3.4vw, 3.1rem); line-height: 1.12; }
+.line { font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.4; font-weight: 500; margin: 8px 0 20px; max-width: 26ch; text-wrap: balance; }
+ul { padding-left: 1.1em; display: grid; gap: 4px; }
+li::marker { content: "• "; }
+details { margin-top: 12px; }
+summary { cursor: pointer; font-weight: 700; padding: 8px 0; width: fit-content; }
+.open { display: inline-flex; align-items: center; min-height: 48px; margin-top: 20px; padding: 3px 24px 0; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 700; text-decoration: none; }
+.open:hover { text-decoration: underline; text-underline-offset: 4px; }
+.note { margin-top: 20px; font-weight: 700; }
+.shot { margin-top: auto; }
+.shot img { display: block; width: 100%; height: auto; }
+.phone .shot { height: 400px; }
+.phone .shot img { width: min(270px, 82%); margin: 0 auto; border-radius: 26px; border: 6px solid var(--ink); }
+.wide .shot img { border-radius: 10px 10px 0 0; border: 6px solid var(--ink); border-bottom: 0; }
+
+footer { display: flex; justify-content: space-between; padding: 28px var(--pad); font-weight: 600; }
+
+@media (min-width: 900px) {
+  .top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .intro { padding-bottom: var(--pad); }
+  .fan { height: auto; min-height: 560px; padding-top: 30px; }
+  .fan img { width: 280px; border-radius: 30px; border-width: 7px; flex: none; }
+  .fan img:nth-child(1) { transform: rotate(-9deg) translate(130px, 90px); }
+  .fan img:nth-child(2) { transform: rotate(9deg) translate(-130px, 90px); }
+  #wall { grid-template-columns: repeat(6, 1fr); }
+  .half { grid-column: span 3; }
+  .third { grid-column: span 2; }
+  .phone.half { flex-direction: row; gap: 28px; }
+  .phone.half .text { flex: 1; padding-bottom: var(--pad); }
+  .phone.half .shot { flex: none; width: 44%; height: 560px; margin: 0; }
+  .phone.half .shot img { width: 100%; max-width: 300px; margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
