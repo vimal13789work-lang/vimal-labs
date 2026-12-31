@@ -1,5 +1,10 @@
 {
   "name": "vimal-labs",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "privacy360.online", "custom_domain": true },
+    { "pattern": "vimal.privacy360.online", "custom_domain": true }
+  ]
 }
