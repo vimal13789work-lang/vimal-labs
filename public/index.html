@@ -21,7 +21,8 @@
 <body>
 <div class="switch" role="group" aria-label="देखने का तरीका">
   <button type="button" data-view="wall">सादा</button>
-  <button type="button" data-view="space">3D</button>
+  <button type="button" data-view="space">3D घेरा</button>
+  <button type="button" data-view="tower">3D सीढ़ी</button>
 </div>
 <div id="page">
 <header class="top">
@@ -43,6 +44,9 @@
   <canvas id="floor" aria-hidden="true"></canvas>
   <p class="brand">Vimal Labs</p>
   <div id="stage"></div>
+  <button type="button" id="prev" class="arrow" aria-label="पिछला प्रोजेक्ट">‹</button>
+  <button type="button" id="next" class="arrow" aria-label="अगला प्रोजेक्ट">›</button>
+  <p id="hint" aria-hidden="true"></p>
   <div id="hud" aria-live="polite"></div>
   <nav id="dial" aria-label="प्रोजेक्ट चुनें"></nav>
 </section>

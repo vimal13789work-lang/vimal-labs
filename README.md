@@ -18,16 +18,18 @@
 | Downloadbox | ऑडियो-वीडियो टूलबॉक्स | [download](https://download.privacy360.online) |
 | AutoTube Studio | YouTube पर थोक अपलोड | [autotube](https://autotube.privacy360.online) |
 | YouTube Bulk Uploader | Windows का अपलोडर ऐप | [GitHub](https://github.com/vimal13789work-lang/YoutubeUploaderWindows) |
+| 3D-Labs | ब्राउज़र में 3D किरदार बनाना | [3d](https://3d.privacy360.online) |
 | My Personal Tab | ब्राउज़र का नया टैब पेज | एक्सटेंशन |
 
-## दो व्यू
+## तीन व्यू
 
-ऊपर दाएँ बटन से बदलते हैं, और पसंद याद रहती है।
+पेज हमेशा 3D में खुलता है। ऊपर दाएँ बटन से व्यू बदलते हैं।
 
-- **सादा:** हर प्रोजेक्ट का अपना रंगीन हिस्सा।
-- **3D:** ऐप की स्क्रीनें घेरे में। खींचकर, डायल से या तीर वाले बटन से घुमाइए; "यहीं चलाएँ" से ऐप वहीं खुलता है। सीधा पता: https://vimal.privacy360.online/?view=3d
+- **3D घेरा:** ऐप की स्क्रीनें घेरे में। बाएँ-दाएँ खींचिए। सीधा पता: https://vimal.privacy360.online/?view=3d
+- **3D सीढ़ी:** घूमती सीढ़ी, ऊपर-नीचे खींचिए। सीधा पता: https://vimal.privacy360.online/?view=tower
+- **सादा:** हर प्रोजेक्ट का अपना रंगीन हिस्सा। सीधा पता: https://vimal.privacy360.online/?view=wall
 
-दोनों का डेटा `public/projects.js` से आता है, जो हर प्रोजेक्ट की README पर आधारित है। सादा व्यू `app.js` और `style.css` में है, 3D व्यू `space.js` और `space.css` में।
+तीनों का डेटा `public/projects.js` से आता है, जो हर प्रोजेक्ट की README पर आधारित है। सादा व्यू `app.js` और `style.css` में है, 3D व्यू `space.js` और `space.css` में।
 
 ## नया प्रोजेक्ट जोड़ना
 

@@ -78,3 +78,28 @@ dialog::backdrop { background: rgb(5 6 13 / .78); }
 }
 @media (max-height: 760px) and (max-width: 899px) { .card { --h: 40dvh; } }
 @media (prefers-reduced-motion: reduce) { #hud > div { animation: none; } #dial button::before { transition: none; } }
+
+/* तीर, गिनती, इशारा और सीढ़ी वाला व्यू */
+.switch button { white-space: nowrap; }
+.arrow { position: absolute; z-index: 3; top: 36%; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .35); background: rgb(5 6 13 / .6); color: #fff; font-size: 2rem; line-height: 1; cursor: pointer; }
+#prev { left: 10px; }
+#next { right: 10px; }
+.arrow:hover, .arrow:focus-visible { background: var(--glow); color: #0b0b14; }
+.count { margin: 0; font-size: 1rem; opacity: .7; }
+#hint { position: absolute; z-index: 3; top: 72px; left: 0; right: 0; margin: 0; text-align: center; font-size: 1rem; opacity: .75; pointer-events: none; transition: opacity .4s; }
+#hint.gone { opacity: 0; }
+#space.tower #stage { touch-action: none; overflow: hidden; cursor: ns-resize; }
+#space.tower .card { --h: min(34dvh, 340px); }
+#space.tower .card.wide .face { width: min(62vw, 460px); }
+@media (max-width: 899px) { .switch button { font-size: .95rem; min-width: 0; padding: 3px 10px 0; } #space .brand { top: 66px; } #hint { top: 104px; } }
+@media (min-width: 900px) {
+  #prev { left: calc(38% + 8px); }
+  #next { right: 28px; }
+  .arrow { top: 46%; }
+  #hint { left: 38%; top: 92px; }
+}
+/* इशारा स्क्रीनों से अलग, पढ़ने लायक पट्टी में */
+#hint { left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; background: rgb(5 6 13 / .75); border-radius: 99px; padding: 2px 14px; }
+@media (max-width: 899px) { #space .brand { top: 22px; } #hint { top: 66px; font-size: .9rem; } #space:not(.tower) .card { --h: 40dvh; } }
+@media (min-width: 900px) { #hint { left: 69%; top: auto; bottom: 76px; } #space.tower .card { --h: min(44dvh, 420px); } }
+#space .brand { background: rgb(5 6 13 / .7); border-radius: 8px; padding: 0 8px; margin-left: -8px; }

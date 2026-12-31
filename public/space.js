@@ -1,11 +1,11 @@
-// 3D व्यू: ऐप की स्क्रीनें घेरे में। खींचकर, तीर वाले बटन से या नीचे की डायल से घुमाइए।
+// 3D के दो व्यू: घेरा और सीढ़ी। खींचकर, तीर वाले बटन से या नीचे की डायल से घुमाइए।
 (() => {
   const P = window.PROJECTS, N = P.length;
   const $ = (id) => document.getElementById(id);
   const space = $("space"), stage = $("stage"), hud = $("hud"), dial = $("dial"), floor = $("floor");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const STEP = Math.PI / 6.4;
-  let pos = 0, goal = 0, shown = -1, running = false, tilt = 0, tiltGoal = 0;
+  let pos = 0, goal = 0, shown = -1, running = false, tilt = 0, tiltGoal = 0, tower = false;
 
   const mod = (i) => ((i % N) + N) % N;
   const near = (i) => { const d = mod(i - pos); return d > N / 2 ? d - N : d; };
@@ -27,8 +27,12 @@
     return card;
   });
 
-  function go(i) { goal = Math.round(pos + near(i)); wake(); }
-  const step = (by) => { goal = Math.round(goal) + by; wake(); };
+  const hint = $("hint");
+  const used = () => hint.classList.add("gone");
+  function go(i) { goal = Math.round(pos + near(i)); used(); wake(); }
+  const step = (by) => { goal = Math.round(goal) + by; used(); wake(); };
+  $("prev").onclick = () => step(-1);
+  $("next").onclick = () => step(1);
 
   /* ---- लिखाई ---- */
   const stats = (p) => el("dl", { className: "stats" }, ...p.stats.map(([n, t]) =>
@@ -44,7 +48,7 @@
     const p = P[i];
     space.style.setProperty("--glow", p.glow);
     hud.style.setProperty("--from", Math.sign(goal - pos) || 0);
-    hud.replaceChildren(el("div", {}, el("h2", { textContent: p.name }), el("p", { className: "line", textContent: p.line }), stats(p),
+    hud.replaceChildren(el("div", {}, el("p", { className: "count", textContent: `${i + 1} / ${N}` }), el("h2", { textContent: p.name }), el("p", { className: "line", textContent: p.line }), stats(p),
       el("div", { className: "acts" }, mainAct(p), el("button", { type: "button", className: "act quiet", textContent: "पूरी जानकारी", onclick: () => openInfo(p) }))));
     [...dial.children].forEach((t, k) => t.setAttribute("aria-current", k === i));
     shown = i;
@@ -84,16 +88,18 @@
   /* ---- घुमाना ---- */
   let grab = null, moved = false;
   const reach = () => Math.min(innerWidth * .55, 420);
-  stage.addEventListener("pointerdown", (e) => { grab = { x: e.clientX, from: goal, t: e.timeStamp }; moved = false; });
+  // घेरा बाएँ-दाएँ खिंचता है, सीढ़ी ऊपर-नीचे
+  const along = (e) => (tower ? e.clientY : e.clientX);
+  stage.addEventListener("pointerdown", (e) => { grab = { x: along(e), from: goal, t: e.timeStamp }; moved = false; });
   addEventListener("pointermove", (e) => {
     if (!grab) return;
-    const dx = e.clientX - grab.x;
+    const dx = along(e) - grab.x;
     if (Math.abs(dx) > 7) moved = true;
-    if (moved) { goal = grab.from - dx / reach(); wake(); }
+    if (moved) { goal = grab.from - dx / (tower ? reach() * .6 : reach()); used(); wake(); }
   });
   const drop = (e) => {
     if (!grab) return;
-    const dx = e.clientX - grab.x, speed = dx / Math.max(1, e.timeStamp - grab.t);
+    const dx = along(e) - grab.x, speed = dx / Math.max(1, e.timeStamp - grab.t);
     if (moved) {
       goal = Math.round(goal - speed * .45);
       if (goal === grab.from && Math.abs(dx) > 40) goal -= Math.sign(dx); // छोटा स्वाइप भी एक कदम
@@ -110,8 +116,11 @@
   }, { passive: true });
   addEventListener("keydown", (e) => {
     if (space.hidden || document.querySelector("dialog[open]")) return;
-    if (e.key === "ArrowRight") step(1);
-    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); step(-1); }
+    if (e.key === "Home") go(0);
+    if (e.key === "End") go(N - 1);
+    if (e.key === "Enter" && e.target === document.body) openInfo(P[mod(Math.round(goal))]);
   });
   // फ़ोन झुकाने पर घेरा हल्का सा घूमता है
   addEventListener("deviceorientation", (e) => { if (e.gamma != null && !calm.matches) tiltGoal = Math.max(-.3, Math.min(.3, e.gamma / 90)); });
@@ -161,8 +170,15 @@
       const d = near(i) - tilt, far = Math.abs(d);
       card.style.visibility = far > 3.4 ? "hidden" : "visible";
       if (far > 3.4) return;
-      const a = d * STEP, big = 1 + Math.max(0, 1 - far) * .08;
-      card.style.transform = `translate(-50%,-50%) translate3d(${Math.sin(a) * R}px,0,${(Math.cos(a) - 1) * R}px) rotateY(${a}rad) scale(${big})`;
+      const big = 1 + Math.max(0, 1 - far) * .08;
+      if (tower) {
+        const a = d * .95, r = W >= 900 ? Math.min(W * .17, 280) : W * .34;
+        const rise = Math.min(H * .23, 210);
+        card.style.transform = `translate(-50%,-50%) translate3d(${Math.sin(a) * r}px,${d * rise}px,${(Math.cos(a) - 1) * r - far * 140}px) rotateY(${a * .55}rad) scale(${big})`;
+      } else {
+        const a = d * STEP;
+        card.style.transform = `translate(-50%,-50%) translate3d(${Math.sin(a) * R}px,0,${(Math.cos(a) - 1) * R}px) rotateY(${a}rad) scale(${big})`;
+      }
       card.style.zIndex = 100 - Math.round(far * 10);
       card.style.setProperty("--dim", Math.min(.9, far * (W >= 900 && d < 0 ? .62 : .34)).toFixed(3));
     });
@@ -176,22 +192,25 @@
   addEventListener("resize", () => { if (!space.hidden) { size(); wake(); } });
   document.addEventListener("visibilitychange", wake);
 
-  /* ---- दोनों व्यू ---- */
+  /* ---- तीनों व्यू ---- */
+  const QUERY = { space: "3d", tower: "tower", wall: "wall" };
   function view(name, save) {
-    const on = name === "space";
+    const on = name !== "wall";
+    tower = name === "tower";
     space.hidden = !on; $("page").hidden = on;
+    space.classList.toggle("tower", tower);
+    hint.textContent = tower ? "ऊपर-नीचे खींचिए, या ‹ › दबाइए" : "बाएँ-दाएँ खींचिए, या ‹ › दबाइए";
     document.body.classList.toggle("in-space", on);
     document.querySelectorAll(".switch button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === name));
     document.querySelector('meta[name="theme-color"]').content = on ? "#05060d" : "#eef0f7";
     if (save) {
-      try { localStorage.setItem("view", name); } catch { /* निजी विंडो */ }
-      history.replaceState(null, "", on ? "?view=3d" : location.pathname);
+      history.replaceState(null, "", "?view=" + QUERY[name]);
       scrollTo(0, 0);
     }
     if (on) { size(); wake(); }
   }
   document.querySelectorAll(".switch button").forEach((b) => { b.onclick = () => view(b.dataset.view, true); });
-  let old = null;
-  try { old = localStorage.getItem("view"); } catch { /* निजी विंडो */ }
-  view(new URLSearchParams(location.search).get("view") === "3d" || (old === "space" && !location.hash) ? "space" : "wall");
+  // हमेशा 3D से शुरू; #astro जैसा सीधा पता सादे पेज पर ही जाता है
+  const asked = new URLSearchParams(location.search).get("view");
+  view(asked === "tower" ? "tower" : asked === "wall" || (!asked && location.hash) ? "wall" : "space");
 })();
